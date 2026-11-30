@@ -314,12 +314,12 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 @keyframes slidein{to{transform:translateX(-14px);opacity:1}}
 .pbiblk{background:#0B0D10;color:#EEF2F5}
 .pbiblk .h2{color:#F2F4F6;font-size:clamp(24px,2.3vw,30px)}
-.pbiblk .pbi-rev{grid-template-columns:1.2fr .8fr}
+.pbiblk .pbi-fwd{grid-template-columns:.8fr 1.2fr}
 .pbiblk .pbi-tx{color:#A9B2BC}
 .pbiblk .bn{background:#15191E;border:1px solid #262B31}
 .pbiblk .bn h3{color:#F2F4F6}
 .pbiblk .bn p{color:#A9B2BC}
-@media (max-width:1000px){.pbiblk .pbi-rev{grid-template-columns:1fr}.pbiblk .pbi-rev .rv{order:-1}}
+@media (max-width:1000px){.pbiblk .pbi-fwd{grid-template-columns:1fr}}
 .ben4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1000px){.ben4{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.ben4{grid-template-columns:1fr}}
@@ -420,7 +420,12 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
   </div>
 </section>
 <section class="band pbiblk" aria-labelledby="pbi">
-  <div class="wrap pbi pbi-rev">
+  <div class="wrap pbi pbi-fwd">
+    <div class="rv">
+      <div class="pbi-logo"><img src="../../img/powerbi.png" alt="Power BI" width="196" height="279"><span>Power BI</span></div>
+      <h2 class="h2" id="pbi" style="margin-top:30px">Why Power BI?</h2>
+      <p class="pbi-tx">Microsoft's analytics platform, used by companies of every size to replace manual reports with dashboards that refresh on their own.</p>
+    </div>
     <div class="ben"><article class="bn anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true">
           <rect class="f2 s pop" x="2" y="4" width="14" height="10" rx="2"/>
           <rect class="f2 s pop d1" x="2" y="21" width="14" height="10" rx="2"/>
@@ -444,11 +449,6 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
           <path class="s draw d4" style="--len:40" d="M24 28 L46 6"/>
           <path class="s draw d6" style="--len:16" d="M40 6 H46 V12"/>
         </svg><div><h3>Decisions backed by numbers</h3><p>See where the clinic makes and loses money, without guesswork.</p></div></article></div>
-    <div class="rv">
-      <div class="pbi-logo"><img src="../../img/powerbi.png" alt="Power BI" width="196" height="279"><span>Power BI</span></div>
-      <h2 class="h2" id="pbi" style="margin-top:30px">Why Power BI?</h2>
-      <p class="pbi-tx">Microsoft's analytics platform, used by companies of every size to replace manual reports with dashboards that refresh on their own.</p>
-    </div>
   </div>
 </section>
 <section class="band contact" id="contato" aria-labelledby="cont">
