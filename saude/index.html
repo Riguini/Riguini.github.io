@@ -212,6 +212,9 @@ a{color:inherit}
 .wa-float.show{opacity:1;pointer-events:auto}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float svg{width:32px;height:32px}
+.gen{padding:18px 0;border-top:1px solid var(--line)}
+.genw{display:flex;justify-content:center}
+.genw .btn{min-height:36px;padding:0 14px;font-size:13px}
 footer{padding:28px 0;color:var(--mu2);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -309,6 +312,14 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .ico .slidein{transform:translateX(18px);opacity:0}
 .in .slidein{animation:slidein 1.1s .3s cubic-bezier(.3,.8,.3,1) forwards}
 @keyframes slidein{to{transform:translateX(-14px);opacity:1}}
+.pbiblk{background:#0B0D10;color:#EEF2F5}
+.pbiblk .h2{color:#F2F4F6;font-size:clamp(24px,2.3vw,30px)}
+.pbiblk .pbi-rev{grid-template-columns:1.2fr .8fr}
+.pbiblk .pbi-tx{color:#A9B2BC}
+.pbiblk .bn{background:#15191E;border:1px solid #262B31}
+.pbiblk .bn h3{color:#F2F4F6}
+.pbiblk .bn p{color:#A9B2BC}
+@media (max-width:1000px){.pbiblk .pbi-rev{grid-template-columns:1fr}.pbiblk .pbi-rev .rv{order:-1}}
 .ben4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1000px){.ben4{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.ben4{grid-template-columns:1fr}}
@@ -406,6 +417,38 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
     <p class="lead">Do primeiro painel à automação do que a clínica já tem.</p>
     <div class="svc"><article class="sv anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><rect class="s" x="3" y="5" width="46" height="32" rx="4"/><path class="s" d="M20 47h12M26 37v10"/><rect class="f bar" x="12" y="22" width="6" height="9" rx="1"/><rect class="f bar d1" x="22" y="16" width="6" height="15" rx="1"/><rect class="f bar d2" x="32" y="11" width="6" height="20" rx="1"/></svg><div><h3>Dashboard da operação</h3><p>Agenda, ocupação, faltas e receita da clínica num painel que se atualiza sozinho.</p></div></article><article class="sv anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><path class="s" d="M26 4l18 7v12c0 12-8 20-18 25C16 43 8 35 8 23V11z"/><path class="s draw d2" style="--len:30" d="M18 26l6 6 11-12"/></svg><div><h3>Faturamento e glosas</h3><p>Pagamento por convênio, glosas por motivo e acompanhamento dos recursos.</p></div></article><article class="sv anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><path class="f fade" d="M26 6 L46 16 L26 26 L6 16 Z"/><path class="s fade d1" d="M6 26 L26 36 L46 26"/><path class="s fade d2" d="M6 36 L26 46 L46 36"/></svg><div><h3>Indicadores sob medida</h3><p>Imagem, laboratório, consultórios ou rede: indicadores pensados para a sua rotina.</p></div></article><article class="sv anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><g class="spin"><circle class="f2 s" cx="26" cy="26" r="9"/><path class="s" d="M26 6v6M26 40v6M6 26h6M40 26h6M12 12l4 4M36 36l4 4M12 40l4-4M36 16l4-4"/></g><circle class="f" cx="26" cy="26" r="3"/></svg><div><h3>Manutenção e automação</h3><p>Melhoria de relatórios existentes, conexão com o sistema da clínica e atualização automática.</p></div></article></div>
     <div class="steps"><div class="st rv"><h3>Conversa</h3><p>Entendo a rotina da clínica e as perguntas que o painel precisa responder.</p></div><div class="st rv"><h3>Dados e modelo</h3><p>Organizo as fontes, como sistema, planilhas e convênios, e monto o modelo.</p></div><div class="st rv"><h3>Construção</h3><p>Desenvolvo o dashboard e ajusto junto com a gestão em rodadas de revisão.</p></div><div class="st rv"><h3>Entrega</h3><p>Publicação, explicação de uso e suporte para os primeiros ajustes.</p></div></div>
+  </div>
+</section>
+<section class="band pbiblk" aria-labelledby="pbi">
+  <div class="wrap pbi pbi-rev">
+    <div class="ben"><article class="bn anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true">
+          <rect class="f2 s pop" x="2" y="4" width="14" height="10" rx="2"/>
+          <rect class="f2 s pop d1" x="2" y="21" width="14" height="10" rx="2"/>
+          <rect class="f2 s pop d2" x="2" y="38" width="14" height="10" rx="2"/>
+          <path class="s draw d3" style="--len:40" d="M16 9 C26 9 26 26 34 26 M16 26 H34 M16 43 C26 43 26 26 34 26"/>
+          <rect class="f pop d5" x="34" y="17" width="16" height="18" rx="3"/>
+        </svg><div><h3>Tudo num lugar só</h3><p>Planilhas, sistema e banco de dados reunidos num único painel.</p></div></article><article class="bn anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true">
+          <g class="spin d1"><path class="s" d="M42 18 A17 17 0 0 0 11 15"/><path class="s" d="M10 34 A17 17 0 0 0 41 37"/><path class="s" d="M11 6 V15 H20"/><path class="s" d="M41 46 V37 H32"/></g>
+          <rect class="f bar d3" x="21" y="26" width="4" height="8" rx="1"/>
+          <rect class="f bar d4" x="27" y="21" width="4" height="13" rx="1"/>
+        </svg><div><h3>Atualização automática</h3><p>Sem montar relatório na mão toda semana: os números se atualizam sozinhos.</p></div></article><article class="bn anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true">
+          <rect class="s" x="14" y="2" width="24" height="48" rx="5"/>
+          <path class="s" d="M23 44h6"/>
+          <rect class="f bar d1" x="19" y="26" width="4" height="12" rx="1"/>
+          <rect class="f bar d2" x="24" y="20" width="4" height="18" rx="1"/>
+          <rect class="f bar d3" x="29" y="14" width="4" height="24" rx="1"/>
+        </svg><div><h3>No celular</h3><p>Os indicadores da clínica onde você estiver, no computador ou no telefone.</p></div></article><article class="bn anim"><svg class="ico" viewBox="0 0 52 52" aria-hidden="true">
+          <circle class="s" cx="24" cy="28" r="20"/>
+          <circle class="f2 s" cx="24" cy="28" r="12"/>
+          <circle class="f pop d2" cx="24" cy="28" r="4"/>
+          <path class="s draw d4" style="--len:40" d="M24 28 L46 6"/>
+          <path class="s draw d6" style="--len:16" d="M40 6 H46 V12"/>
+        </svg><div><h3>Decisão com número</h3><p>Ver onde a clínica ganha e onde perde dinheiro, sem achismo.</p></div></article></div>
+    <div class="rv">
+      <div class="pbi-logo"><img src="../img/powerbi.png" alt="Power BI" width="196" height="279"><span>Power BI</span></div>
+      <h2 class="h2" id="pbi" style="margin-top:30px">Por que usar o Power BI?</h2>
+      <p class="pbi-tx">A ferramenta de análise da Microsoft, usada por empresas de todos os tamanhos para trocar relatórios manuais por painéis que se atualizam sozinhos.</p>
+    </div>
   </div>
 </section>
 <section class="band contact" id="contato" aria-labelledby="cont">
