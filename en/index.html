@@ -757,14 +757,14 @@ document.querySelectorAll('.anim').forEach(el => el.addEventListener('mouseenter
 <script>
 (function(){
   if(!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var STEP=2500;
+  var STEP=2500, FIRST=600;
   document.querySelectorAll('.pc .cover img[data-n]').forEach(function(img){
     var n=+img.dataset.n; if(n<2) return;
     var card=img.closest('.pc'), cover=img.parentElement, first=img.getAttribute('src'), base=first.replace(/-1\.webp$/,'-');
     var b=document.createElement('img'); b.className='cv-b'; b.alt=''; b.setAttribute('aria-hidden','true'); cover.appendChild(b);
     var d=document.createElement('div'); d.className='cv-dots'; d.setAttribute('aria-hidden','true');
     for(var k=0;k<n;k++){ d.appendChild(document.createElement('i')); } cover.appendChild(d);
-    var dots=d.children, i=0, t=null, loaded=false;
+    var dots=d.children, i=0, t=null, t0=null, loaded=false;
     function mark(){ for(var k=0;k<n;k++) dots[k].className=(k===i?'on':''); }
     function go(){
       i=(i+1)%n; var src=base+(i+1)+'.webp';
@@ -773,10 +773,10 @@ document.querySelectorAll('.anim').forEach(el => el.addEventListener('mouseenter
     }
     card.addEventListener('mouseenter',function(){
       if(!loaded){ for(var k=2;k<=n;k++){ new Image().src=base+k+'.webp'; } loaded=true; }
-      clearInterval(t); t=setInterval(go,STEP);
+      clearInterval(t); clearTimeout(t0); t0=setTimeout(function(){ go(); t=setInterval(go,STEP); },FIRST);
     });
     card.addEventListener('mouseleave',function(){
-      clearInterval(t); t=null; i=0; mark(); b.onload=null; b.classList.remove('on'); img.setAttribute('src',first);
+      clearTimeout(t0); clearInterval(t); t=null; i=0; mark(); b.onload=null; b.classList.remove('on'); img.setAttribute('src',first);
     });
     mark();
   });
