@@ -303,6 +303,8 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 .sty-tools span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);margin-bottom:4px}
 .split .gal{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 @media (max-width:1100px){.split{grid-template-columns:1fr}.sty{max-height:none}}
+.frame.fit{aspect-ratio:auto;height:0;padding-top:calc(56.25% + 58px)}
+@media (max-width:760px){.frame.fit{height:62vh;padding-top:0}}
 </style>
 </head>
 <body>
@@ -695,7 +697,7 @@ function openProj(id, modo) {
   const show = v => {
     tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
     let main = '';
-    if (v === 'live') main = `<div class="frame"><iframe src="${p.link}" title="Dashboard ${esc(p.nome)}" allowfullscreen loading="lazy"></iframe></div>`;
+    if (v === 'live') main = `<div class="frame fit"><iframe src="${p.link}" title="Dashboard ${esc(p.nome)}" allowfullscreen loading="lazy"></iframe></div>`;
     if (v === 'mobile') main = `<div class="phone"><iframe src="${p.mobile}" title="Versão mobile do ${esc(p.nome)}" loading="lazy"></iframe></div>`;
     if (v === 'gal') main = `<div class="gal">${Array.from({length:p.paginas},(_,i)=>`<img src="img/capas/${p.id}-${i+1}.webp" alt="Página ${i+1} do ${esc(p.nome)}" loading="lazy">`).join('')}</div>`;
     const st = v !== 'mobile' && STORIES[p.id];
