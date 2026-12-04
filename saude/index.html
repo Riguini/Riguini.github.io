@@ -288,6 +288,21 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
   .ico .bar{transform:none}.ico .draw{stroke-dashoffset:0}.ico .pop{transform:none}.ico .fade,.ico .blink{opacity:1;transform:none}
 }
 
+.mdl.wide{width:min(1600px,97vw)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.split-main{min-width:0}
+.sty{background:#171A1D;border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-height:calc(94vh - 170px);overflow:auto;font-size:14px;line-height:1.55;color:var(--mu)}
+.sty h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cu)}
+.sty h4:not(:first-child){margin-top:20px}
+.sty p{margin:0}
+.sty ul{margin:0;padding-left:18px}
+.sty li{margin:0 0 8px}
+.sty li::marker{color:var(--cu)}
+.sty b{color:var(--tx);font-weight:600}
+.sty-tools{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+.sty-tools span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);margin-bottom:4px}
+.split .gal{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media (max-width:1100px){.split{grid-template-columns:1fr}.sty{max-height:none}}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--cu2);background:rgba(217,149,95,.12);border:1px solid rgba(217,149,95,.35);border-radius:999px;padding:5px 12px;margin:0 0 16px}
 .kick svg{width:15px;height:15px}
 .back{font-size:14px;color:var(--mu);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:22px}
@@ -495,7 +510,7 @@ dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
 <div class="zoom" id="zoom" role="dialog"><img alt="" id="zoomImg"></div>
 <script>
 const PROJETOS = [{"id": "medvision-imagem", "area": "Saúde", "titulo": "SAÚDE", "nome": "MedVision Imagem", "paginas": 5, "desc": "Gestão de uma rede de clínicas de diagnóstico por imagem: receita por modalidade e convênio, ocupação da agenda, faltas, equipamentos parados e glosas.", "tags": ["Convênios e glosas", "Ocupação da agenda", "Receita perdida", "Simulador de recuperação"], "link": "https://app.powerbi.com/view?r=eyJrIjoiNjYwY2YwNTQtOGQzOS00NDM5LTgxNGQtZjQ1MzU4ZGU2ODM2IiwidCI6IjE4MzAxMzA2LTlkYmMtNDY3Yi05ZDNiLWMwNTc5ZmQ1YjM0MCJ9&language=pt-BR&formatLocale=pt-BR"}, {"id": "medvision-laudos", "area": "Laudos e TAT", "titulo": "LAUDOS", "nome": "MedVision Laudos", "paginas": 3, "desc": "Operação de laudos da mesma rede: TAT do PACS ao laudo assinado, cumprimento da meta por prioridade, fluxo porta-exame, produtividade dos radiologistas e achados críticos comunicados.", "tags": ["TAT e prazo dos laudos", "Fluxo porta-exame", "Radiologistas e solicitantes", "Achados críticos"], "link": "https://app.powerbi.com/view?r=eyJrIjoiZjczNzEwZGMtZjdmNS00MTA3LWIzOGItOGExYTA3YTFiNWM4IiwidCI6IjE4MzAxMzA2LTlkYmMtNDY3Yi05ZDNiLWMwNTc5ZmQ1YjM0MCJ9&language=pt-BR&formatLocale=pt-BR"}, {"id": "medvision-rh", "area": "RH", "titulo": "RH", "nome": "MedVision RH", "paginas": 5, "desc": "People analytics da mesma rede: headcount, custo de pessoal por exame, absenteísmo e cobertura de escala, turnover, dose dos expostos e treinamentos obrigatórios.", "tags": ["People analytics", "Radioproteção", "Integração com a produção"], "link": "https://app.powerbi.com/view?r=eyJrIjoiYmI4YmY3Y2UtMjYzZC00OGM2LTkzNDEtYTM0ZTAyZjc0NzlkIiwidCI6IjE4MzAxMzA2LTlkYmMtNDY3Yi05ZDNiLWMwNTc5ZmQ1YjM0MCJ9&language=pt-BR&formatLocale=pt-BR"}];
-const T = {"see": "Ver detalhes", "pages": "páginas", "live": "Interativo", "gal": "Páginas", "full": "Abrir em tela cheia", "dash": "Dashboard", "page": "Página", "copied": "E-mail copiado."};
+const T = {"see": "Ver detalhes", "pages": "páginas", "live": "Interativo", "gal": "Páginas", "full": "Abrir em tela cheia", "dash": "Dashboard", "page": "Página", "copied": "E-mail copiado.", "st": {"problem": "The problem", "found": "What the dashboard revealed", "decide": "Decisions it supports", "tools": "Built with"}};
 const IMG = '../img/';
 const $ = s => document.querySelector(s);
 const ICON = {
@@ -519,17 +534,22 @@ grid.innerHTML = PROJETOS.map(p => `
 const dlg = $('#dlg'), body = $('#dlgBody'), tabs = $('#tabs'), foot = $('#dlgFoot');
 function openProj(id) {
   const p = PROJETOS.find(x => x.id === id); if (!p) return;
-  $('#dlgTitle').innerHTML = `<small>${esc(p.nome)}</small>${T.dash} ${esc(p.titulo.toLowerCase())}`;
+  $('#dlgTitle').innerHTML = `<small>${esc(p.nome)}</small>${T.dash} ${esc(p.titulo.length <= 3 ? p.titulo : p.titulo.charAt(0) + p.titulo.slice(1).toLowerCase())}`;
   const views = [['live',T.live],['gal',`${T.gal} (${p.paginas})`]];
   tabs.innerHTML = views.map((v,i) => `<button class="tab" role="tab" type="button" aria-selected="${i===0}" data-v="${v[0]}">${v[1]}</button>`).join('');
   const show = v => {
     tabs.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.v === v));
-    if (v === 'live') body.innerHTML = `<div class="frame"><iframe src="${p.link}" title="${T.dash} ${esc(p.nome)}" allowfullscreen loading="lazy"></iframe></div>`;
-    if (v === 'gal') body.innerHTML = `<div class="gal">${Array.from({length:p.paginas},(_,i)=>`<img src="${IMG}capas/${p.id}-${i+1}.webp" alt="${T.page} ${i+1} · ${esc(p.nome)}" loading="lazy">`).join('')}</div>`;
+    let main = '';
+    if (v === 'live') main = `<div class="frame"><iframe src="${p.link}" title="${T.dash} ${esc(p.nome)}" allowfullscreen loading="lazy"></iframe></div>`;
+    if (v === 'gal') main = `<div class="gal">${Array.from({length:p.paginas},(_,i)=>`<img src="${IMG}capas/${p.id}-${i+1}.webp" alt="${T.page} ${i+1} · ${esc(p.nome)}" loading="lazy">`).join('')}</div>`;
+    if (!p.story) { body.innerHTML = main; return; }
+    const s = p.story, li = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    body.innerHTML = `<div class="split"><div class="split-main">${main}</div><aside class="sty" aria-label="${esc(p.nome)}"><h4>${T.st.problem}</h4><p>${s.problem}</p><h4>${T.st.found}</h4>${li(s.found)}<h4>${T.st.decide}</h4>${li(s.decide)}<div class="sty-tools"><span>${T.st.tools}</span>${esc(s.tools)}</div></aside></div>`;
   };
   tabs.onclick = e => { const x = e.target.closest('.tab'); if (x) show(x.dataset.v); };
   show('live');
   foot.innerHTML = `<a class="btn btn-ln" href="${p.link}" target="_blank" rel="noopener">${ICON.ext}${T.full}</a>`;
+  dlg.querySelector('.mdl').classList.toggle('wide', !!p.story);
   dlg.showModal(); document.body.style.overflow = 'hidden';
 }
 grid.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openProj(o.dataset.open); });
